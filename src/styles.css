@@ -1,0 +1,27 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+/* --- Voile bleu sur les visuels + fade on hover --- */
+.thumb {
+  position: relative;
+  overflow: hidden;
+  background: #cfe0ff;
+}
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* bleu MDM en dégradé léger ; ajuste les opacités si besoin */
+  background: linear-gradient(
+    180deg,
+    rgba(14, 111, 253, 0.45),
+    rgba(7, 47, 156, 0.45)
+  );
+  mix-blend-mode: multiply; /* rend le bleu plus riche sur la photo */
+  opacity: 0.85; /* intensité par défaut */
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
